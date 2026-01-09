@@ -1,45 +1,28 @@
 //
-//  PegChooser.swift
-//  CodeBreaker
+//  PegView.swift
+//  cs193p_Final
 //
-//  Created by CS193p Instructor on 4/16/25.
+// Created by Yura  on 4/01/26.
 //
-
 import SwiftUI
 
-struct PegChooser: View {
-
+struct PegView: View {
     // MARK: Data In
-    let choices: [Peg]
-
-    // MARK: Data Out Function
-    var onChoose: ((Peg) -> Void)?
+    let peg: Peg
 
     // MARK: - Body
 
+    let pegShape = Circle()
+
     var body: some View {
-        HStack {
-            ForEach(choices, id: \.self) { peg in
-                Button {
-                    onChoose?(peg)
-                } label: {
-                    PegView(peg: peg)
-                }
-            }
-        }
+        pegShape
+            .contentShape(pegShape)
+            .aspectRatio(1, contentMode: .fit)
+            .foregroundStyle(peg)
     }
 }
 
 #Preview {
-    PegChooser(choices: [Color.red, .blue, .green, .yellow]) { peg in
-        print("chose \(peg)")
-    }
+    PegView(peg: Color.blue)
         .padding()
 }
-//
-//  Untitled.swift
-//  cs193p_Final
-//
-//  Created by Yura on 07/01/26.
-//
-
